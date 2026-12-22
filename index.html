@@ -47,7 +47,8 @@
 
 <main id="main">
 <section class="hero" id="top">
-  <picture class="pl"><source media="(max-width:760px), (orientation:portrait)" srcset="assets/img/hero-tall-light.webp"><img src="assets/img/hero-wide-light.webp" width="1920" height="1040" alt="The Edge Physique logo as a sculpted sign on a carved, wave-shaped plaster wall" fetchpriority="high"></picture>
+  <script>(function(d,c){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&(c=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true}))){d.classList.add('gl');c=c.getExtension('WEBGL_lose_context');c&&c.loseContext()}}catch(e){}})(document.documentElement)</script>
+  <picture class="pl"><source media="(max-width:760px), (orientation:portrait)" srcset="assets/img/hero-tall-light.webp"><img src="assets/img/hero-wide-light.webp" width="1920" height="1040" alt="The Edge Physique logo as a sculpted sign on a carved, wave-shaped plaster wall" loading="lazy"></picture>
   <picture class="pd"><source media="(max-width:760px), (orientation:portrait)" srcset="assets/img/hero-tall-dark.webp"><img src="assets/img/hero-wide-dark.webp" width="1920" height="1040" alt="The Edge Physique logo as a sculpted sign on a carved, wave-shaped plaster wall" loading="lazy"></picture>
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="hero-c"><h1>Nobody lifts it for&nbsp;you.</h1>

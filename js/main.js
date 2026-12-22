@@ -140,10 +140,8 @@ if (store.get('ep-consent') === 'all') count(); else if (!store.get('ep-consent'
 }
 
 /* 3D hero: after first paint, only where it helps */
-const save = navigator.connection && navigator.connection.saveData;
-const gpu = () => { if (location.search.includes('3d')) return true; try { const g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g) return false; g.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch { return false; } }; // no graphics card: the still image stays
-if (!calm && !save) addEventListener('load', () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(async () => {
-  if (!gpu()) return;
-  try { const c = $('#scene'), { startHero } = await import('./hero.js'); startHero(c); c.classList.add('is-on'); } catch (e) { console.info('3D hero skipped:', e.message); }
+if (root.classList.contains('gl')) addEventListener('load', () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(async () => {
+  try { const c = $('#scene'), { startHero } = await import('./hero.js'); startHero(c); c.classList.add('is-on'); }
+  catch (e) { root.classList.remove('gl'); console.info('3D hero skipped:', e.message); } // the still image returns
 }, { timeout: 1500 }));
 }

@@ -72,7 +72,7 @@ export function startHero(canvas, opts = {}) {
         v*=1.-.16*smoothstep(1.,8.5,length(p.xy-vec2(-L.x*-3.,L.y*3.)));
         vec2 o=-normalize(L).xy/max(normalize(L).z,.25);
         float sd=max(max(sm(o*.24,0)*.62, sm(o*.42,1)*.62), sm(o*.7,2)*.5);
-        v*=1.-sd*.72;
+        v*=1.-sd*.72*sg.w;
         gl_FragColor=vec4(mix(lo,hi,smoothstep(.12,.98,v))+(g-.5)*.012,1.);
         #include <colorspace_fragment>
       }` }));
@@ -105,18 +105,19 @@ export function startHero(canvas, opts = {}) {
     const g = LOOK[mode()], f = still ? 1 : .07;
     now.hi.lerp(T.set(g.hi), f); now.lo.lerp(T.set(g.lo), f); now.sign.lerp(T.set(g.sign), f);
     for (const k of ['metal', 'rough', 'env', 'key']) now[k] += (g[k] - now[k]) * f;
-    mat.color.copy(now.sign); mat.metalness = now.metal; mat.roughness = now.rough; mat.envMapIntensity = now.env;
+    const rise = Math.min(1, Math.max(0, intro * 1.25 - .18)); // the sign lifts out of the plaster as the light arrives
+    mat.color.copy(now.hi).lerp(now.sign, rise); mat.metalness = now.metal * rise; mat.roughness = now.rough + (1 - rise) * .5; mat.envMapIntensity = now.env;
     ptr.x += (ptr.tx - ptr.x) * .045; ptr.y += (ptr.ty - ptr.y) * .045;
     U.t.value = time; U.amt.value = .35 + .65 * intro;
     L.set(-.62 + ptr.x * .62 - (1 - intro) * .7 + scroll * .5 + Math.sin(time * .16) * .07, .62 - ptr.y * .4 - scroll * .5, .5 + .22 * intro).normalize();
     U.L.value.copy(L); key.position.copy(L).multiplyScalar(8).add(sign.position); key.target.position.copy(sign.position); key.intensity = now.key * (.5 + .5 * intro);
-    sign.position.set(bx, by + Math.sin(time * .4) * .012, .3); sign.scale.setScalar(ss); sign.rotation.set(ptr.y * .07, -.2 + ptr.x * .2 + Math.sin(time * .27) * .035, 0);
-    U.sg.value.set(bx, by, S * ss, 0);
+    sign.position.set(bx, by + Math.sin(time * .4) * .012, -.12 + .42 * rise); sign.scale.setScalar(ss); sign.rotation.set(ptr.y * .07 * rise, (-.2 + ptr.x * .2 + Math.sin(time * .27) * .035) * rise, 0);
+    U.sg.value.set(bx, by, S * ss, rise);
     camera.position.set(-.35 + ptr.x * .45, .12 - ptr.y * .25, 9 - scroll * 1.1); camera.lookAt(0, -scroll * .4, 0);
     renderer.render(scene, camera);
   }
   resize();
-  if (opts.still) { pose(2, 1, true); return { pose, resize }; }
+  if (opts.still) { if (opts.wall) sign.visible = false; pose(opts.wall ? 0 : 2, opts.wall ? 0 : 1, true); return { pose, resize }; }
 
   let raf = 0, t0 = performance.now(), last = 0, time = 0, visible = true, slow = 0;
   const ease = x => 1 - Math.pow(1 - x, 3);
