@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edge-physique.nexlyr.solutions/sitemap.xml
