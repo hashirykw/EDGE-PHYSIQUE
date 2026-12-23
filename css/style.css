@@ -187,3 +187,5 @@ footer .hollow{font-size:min(14.2vw,13.4rem);line-height:1;white-space:nowrap;le
 @media(max-width:520px){.ft{grid-template-columns:minmax(0,1fr);gap:26px}.menu-l li{gap:10px}.logo,.logo svg{width:72px;height:54px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* almost-square windows without 3D: the sign keeps the top, the words keep the bottom */
+@media(min-width:761px) and (min-aspect-ratio:9/10) and (max-aspect-ratio:27/20){html:not(.gl) .hero-c{bottom:44px}.hero picture img{height:66%;object-position:88% 50%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
