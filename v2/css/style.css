@@ -1074,3 +1074,5 @@ html.has-sbar{scrollbar-width:none}html.has-sbar::-webkit-scrollbar{display:none
 :root[data-theme=light] #tab-recovery{--k:#7fd0ff!important}
 @media(max-width:600px) and (max-height:700px){.hero__mark{width:23svh;right:-3vw}}
 .foot__l a,.foot__l button{white-space:nowrap}@media(max-width:400px){.foot__l{gap:16px}}
+
+.hero__title .line{padding-block:.120em .060em;margin-block:-.120em -.040em;padding-left:.030em;margin-left:-.030em}
