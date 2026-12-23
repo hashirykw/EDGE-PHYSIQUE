@@ -1,6 +1,7 @@
 /* Sound desk. Everything is original and rendered for this site: iron hits, UI clicks and a 132 bpm loop.
    Nothing plays until the visitor asks for it. */
 window.Sound = (() => {
+  const B = document.currentScript.src.replace(/js\/[^/]*$/, '');
   const FILES = ['beat', 'tune', 'slam', 'slam2', 'plate', 'plate-off', 'lock', 'tick', 'lights', 'shutter', 'bell', 'water', 'heart'];
   let ctx, out, music, fx, low, beatG, tuneG, buf = {}, on = false, ready = null, src = [], under = false, lifting = false, strain = null, pulse = 0, lastTick = 0, vol = { music: .85, fx: .95 };
   try { vol = { ...vol, ...JSON.parse(localStorage.getItem('ep2-vol') || '{}') }; } catch {}
@@ -14,7 +15,7 @@ window.Sound = (() => {
     beatG.connect(low); tuneG.connect(low); low.connect(music).connect(out); fx.connect(out); return true;
   }
   const levels = () => { if (!ctx) return; music.gain.value = vol.music * vol.music * .62; fx.gain.value = vol.fx * vol.fx * 1.2; };
-  const load = () => ready ||= Promise.all(FILES.map(async f => { const r = await fetch(`/v2/audio/${f}.mp3`); buf[f] = await ctx.decodeAudioData(await r.arrayBuffer()); }));
+  const load = () => ready ||= Promise.all(FILES.map(async f => { const r = await fetch(`${B}audio/${f}.mp3`); buf[f] = await ctx.decodeAudioData(await r.arrayBuffer()); }));
   function loop() { // both stems share one clock, so muting one never loses the beat
     if (src.length) return; const at = ctx.currentTime + .03;
     for (const [n, g] of [['beat', beatG], ['tune', tuneG]]) { const s = ctx.createBufferSource(); s.buffer = buf[n]; s.loop = true; s.loopStart = .15; s.loopEnd = .15 + 29.0909070; s.connect(g); s.start(at, .15); src.push(s); }
